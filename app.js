@@ -1,0 +1,160 @@
+(() => {
+  const S = window.SITE || {};
+  const reduzir = false; // sempre anima (o Windows do cliente costuma desligar animacoes)
+  const celular = matchMedia("(max-width: 760px)").matches;
+
+
+  /* ── Rolagem que toca o vídeo ─────────────────────────────────────────── */
+  const cine = document.querySelector(".cine");
+  const canvas = cine && cine.querySelector(".cine-canvas");
+  if (cine && canvas && S.frames && S.frames.total) {
+    const ctx = canvas.getContext("2d");
+    const total = S.frames.total;
+    const padrao = celular ? S.frames.mobile : S.frames.desktop;
+    const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
+    const quadros = new Array(total);
+    const momentos = [...cine.querySelectorAll(".momento")];
+    let alvo = 0, atual = 0, desenhado = -1;
+
+    const carregar = (i) => {
+      if (quadros[i]) return quadros[i];
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src(i);
+      img.onload = () => { if (Math.round(atual) === i || desenhado === -1) desenhar(i, true); };
+      return (quadros[i] = img);
+    };
+
+    // Carrega em passadas (1 a cada 8, depois 1 a cada 4…) para cobrir o filme inteiro cedo
+    carregar(0);
+    if (!reduzir) {
+      const fila = [];
+      for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!fila.includes(i)) fila.push(i);
+      let k = 0;
+      const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 40); };
+      lote();
+    }
+
+    const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
+    const maisProximo = (i) => {
+      for (let d = 0; d < total; d++) {
+        if (pronto(i - d)) return i - d;
+        if (pronto(i + d)) return i + d;
+      }
+      return -1;
+    };
+
+    const ajustar = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      desenhado = -1;
+      desenhar(Math.round(atual), true);
+    };
+
+    function desenhar(i, forcar) {
+      const j = maisProximo(i);
+      if (j < 0 || (j === desenhado && !forcar)) return;
+      const img = quadros[j];
+      const cw = canvas.width, ch = canvas.height;
+      const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight); // "cover"
+      const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
+      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+      desenhado = j;
+    }
+
+    const progresso = () => {
+      const r = cine.getBoundingClientRect();
+      const curso = cine.offsetHeight - innerHeight;
+      return Math.min(1, Math.max(0, -r.top / (curso || 1)));
+    };
+
+    const atualizarMomentos = (p) => {
+      for (const m of momentos) {
+        const de = parseFloat(m.dataset.de || 0), ate = parseFloat(m.dataset.ate || 1);
+        m.classList.toggle("ativo", p >= de && (p < ate || (ate >= 1 && p >= 1)));
+      }
+      cine.classList.toggle("andou", p > 0.02);
+    };
+
+    const quadro = () => {
+      alvo = progresso() * (total - 1);
+      atual += (alvo - atual) * 0.18; // suaviza: sensação de filme, não de slide
+      if (Math.abs(alvo - atual) < 0.05) atual = alvo;
+      desenhar(Math.round(atual));
+      atualizarMomentos(atual / (total - 1));
+      requestAnimationFrame(quadro);
+    };
+
+    addEventListener("resize", ajustar);
+    ajustar();
+    if (reduzir) atualizarMomentos(0);
+    else requestAnimationFrame(quadro);
+  }
+
+  /* ── Parallax leve nas artes ──────────────────────────────────────────── */
+  const artes = reduzir ? [] : [...document.querySelectorAll(".arte")];
+  if (artes.length) {
+    const mover = () => {
+      for (const a of artes) {
+        const r = a.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) continue;
+        const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+        a.style.transform = `translate3d(0, ${(c * -60).toFixed(1)}px, 0) scale(1.08)`;
+      }
+    };
+    addEventListener("scroll", () => requestAnimationFrame(mover), { passive: true });
+    mover();
+  }
+
+  /* ── Topo, revelar e ano ──────────────────────────────────────────────── */
+  const topo = document.querySelector(".topo");
+  const whats = document.querySelector(".whats");
+  let formNaTela = false; // o botão flutuante se recolhe para não cobrir o "Enviar"
+  const aoRolar = () => {
+    topo && topo.classList.toggle("rolou", scrollY > 40);
+    whats && whats.classList.toggle("visivel", scrollY > innerHeight * 0.6 && !formNaTela);
+  };
+  const formEl = document.querySelector(".form");
+  if (formEl) new IntersectionObserver(([e]) => { formNaTela = e.isIntersecting; aoRolar(); }).observe(formEl);
+  addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
+  }), { threshold: 0.18 });
+  document.querySelectorAll(".revelar").forEach((el) => io.observe(el));
+  document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+  /* ── WhatsApp ─────────────────────────────────────────────────────────── */
+  if (S.whatsapp) {
+    const num = String(S.whatsapp.numero || "").replace(/\D/g, "");
+    const link = `https://wa.me/${num}?text=${encodeURIComponent(S.whatsapp.mensagem || "")}`;
+    if (whats) whats.href = link;
+    document.querySelectorAll("[data-whats]").forEach((a) => { a.href = link; a.target = "_blank"; a.rel = "noopener"; });
+  }
+
+  /* ── Antes e depois: arrastar ─────────────────────────────────────────── */
+  document.querySelectorAll("[data-comparar]").forEach((box) => {
+    const linha = box.querySelector(".comparar-linha");
+    const por = (v) => { v = Math.min(100, Math.max(0, v)); box.style.setProperty("--pos", v + "%"); linha.setAttribute("aria-valuenow", Math.round(v)); };
+    const mover = (x) => { const r = box.getBoundingClientRect(); por(((x - r.left) / r.width) * 100); };
+    let ativo = false;
+    box.addEventListener("pointerdown", (e) => { ativo = true; box.setPointerCapture(e.pointerId); mover(e.clientX); });
+    box.addEventListener("pointermove", (e) => { if (ativo) mover(e.clientX); });
+    box.addEventListener("pointerup", () => (ativo = false));
+    box.addEventListener("pointercancel", () => (ativo = false));
+    linha.addEventListener("keydown", (e) => {
+      const v = parseFloat(linha.getAttribute("aria-valuenow"));
+      if (e.key === "ArrowLeft") por(v - 5);
+      if (e.key === "ArrowRight") por(v + 5);
+    });
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return;
+      o.disconnect();
+      let t = 0;
+      const f = () => { t += 0.03; por(50 + Math.sin(t * 5) * 22 * Math.max(0, 1 - t)); if (t < 1) requestAnimationFrame(f); else por(50); };
+      f();
+    }, { threshold: 0.6 }).observe(box);
+  });
+})();
