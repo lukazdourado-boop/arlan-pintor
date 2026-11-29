@@ -3,7 +3,7 @@ window.SITE = {
 
   whatsapp: {
     numero: "5561999030472",
-    mensagem: "Olá, Arlan! Vi o site e gostaria de um orçamento de pintura.",
+    mensagem: "Olá, Arlan! Vim pelo seu novo site e gostaria de um orçamento de pintura.",
   },
 
   frames: {
