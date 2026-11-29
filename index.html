@@ -8,44 +8,75 @@
   <meta property="og:title" content="Arlan Pintor | Pintura residencial e empresarial em Brasília">
   <meta property="og:description" content="Pintura residencial e empresarial em Brasília. Peça seu orçamento pelo WhatsApp.">
   <meta property="og:image" content="assets/frames/desktop/f_0120.webp">
-  <meta name="theme-color" content="#0e0e0e">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="assets/logo.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp">
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 
+<div class="carga" aria-hidden="true">
+  <img src="assets/logo.webp" alt="" class="carga-logo">
+  <div class="carga-barra"><i></i></div>
+</div>
+<div class="progresso" aria-hidden="true"><i></i></div>
+<div class="cursor" aria-hidden="true"></div>
+
 <header class="topo">
   <a href="#inicio" class="marca" aria-label="Arlan Pintor">
-    <img src="assets/logo.png" alt="Arlan Pintor" class="marca-logo">
+    <img src="assets/logo.webp" alt="Arlan Pintor" class="marca-logo">
   </a>
-  <nav class="menu" aria-label="Seções">
-    <a href="#sobre">Sobre</a>
+  <nav class="menu" aria-label="Atalhos">
     <a href="#servicos">Serviços</a>
-    <a href="#obras">Antes e depois</a>
-    <a href="#processo">Como funciona</a>
-    <a href="#contato" class="menu-cta">Orçamento</a>
+    <a href="#obras">Obras</a>
+    <a href="#antes-depois">Antes e depois</a>
+    <a href="#duvidas">Dúvidas</a>
   </nav>
+  <div class="topo-acoes">
+    <a href="#contato" class="menu-cta" data-whats>Orçamento</a>
+    <button class="burger" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu"><span>Menu</span><i></i><i></i></button>
+  </div>
 </header>
+
+<aside class="gaveta" id="gaveta" aria-hidden="true">
+  <nav class="gaveta-links" aria-label="Menu principal">
+    <a href="#inicio"><small>00</small>Início</a>
+    <a href="#sobre"><small>01</small>Sobre</a>
+    <a href="#servicos"><small>02</small>Serviços</a>
+    <a href="#obras"><small>03</small>Obras</a>
+    <a href="#antes-depois"><small>04</small>Antes e depois</a>
+    <a href="#processo"><small>05</small>Como funciona</a>
+    <a href="#duvidas"><small>06</small>Dúvidas</a>
+    <a href="#contato"><small>07</small>Contato</a>
+  </nav>
+  <div class="gaveta-info">
+    <img src="assets/logo.webp" alt="" class="gaveta-logo">
+    <p>Pintura residencial e empresarial<br>Brasília, DF</p>
+    <a class="gaveta-fone" href="tel:+5561999030472">(61) 99903-0472</a>
+    <a class="botao botao--preto" data-whats href="#contato">Chamar no WhatsApp</a>
+  </div>
+</aside>
 
 <main>
 
-  <section id="inicio" class="cine" style="--altura: 440vh">
+  <section id="inicio" class="cine" style="--altura: 460vh">
     <div class="cine-palco">
       <canvas class="cine-canvas" aria-hidden="true"></canvas>
       <div class="cine-vinheta"></div>
 
       <div class="momento" data-de="0" data-ate="0.3">
         <div class="painel painel--vidro">
-          <h1 class="titulo-abertura">A cor entra na sua casa.</h1>
-          <p class="apoio">Pintura residencial e empresarial em Brasília. Arlan Pintor.</p>
+          <span class="etiqueta">Brasília · DF</span>
+          <h1 class="titulo-abertura">A cor entra<br>na sua casa.</h1>
+          <p class="apoio">Pintura residencial e empresarial. Arlan Pintor.</p>
         </div>
       </div>
       <div class="momento momento--direita" data-de="0.38" data-ate="0.66">
         <div class="painel painel--vidro">
-          <p class="destaque">Parede lixada, massa corrida no ponto e tinta passada na demão certa. O acabamento aparece no fim, mas começa no preparo.</p>
+          <p class="destaque">Parede lixada, massa corrida no ponto e tinta na demão certa. O acabamento aparece no fim, mas começa no preparo.</p>
         </div>
       </div>
       <div class="momento momento--centro" data-de="0.74" data-ate="1">
@@ -59,86 +90,173 @@
     </div>
   </section>
 
-  <section id="sobre" class="secao">
-    <img class="arte arte--retrato" src="assets/logo.png" alt="Arlan, pintor, com o rolo de pintura e o polegar para cima" loading="lazy">
-    <div class="secao-grade">
+  <div class="faixa" aria-hidden="true">
+    <div class="faixa-trilho">
+      <span>Pintura residencial</span><b>✺</b><span>Pintura empresarial</span><b>✺</b><span>Fachadas</span><b>✺</b><span>Textura e grafiato</span><b>✺</b><span>Massa corrida</span><b>✺</b><span>Repintura</span><b>✺</b>
+      <span>Pintura residencial</span><b>✺</b><span>Pintura empresarial</span><b>✺</b><span>Fachadas</span><b>✺</b><span>Textura e grafiato</span><b>✺</b><span>Massa corrida</span><b>✺</b><span>Repintura</span><b>✺</b>
+    </div>
+  </div>
+
+  <section id="sobre" class="secao secao--sobre">
+    <div class="brilho brilho--a"></div><div class="brilho brilho--b"></div>
+    <div class="sobre-grade">
+      <figure class="retrato" data-tilt>
+        <span class="retrato-anel"></span>
+        <img src="assets/logo.webp" alt="Arlan, pintor, com o rolo de pintura e o polegar para cima" loading="lazy">
+      </figure>
       <div class="painel revelar">
-        <span class="rotulo">01</span>
-        <h2>Quem pinta a sua obra</h2>
+        <span class="rotulo">01 · Sobre</span>
+        <h2 data-split>Quem pinta a sua obra</h2>
         <p>Eu sou o Arlan, dono da Arlan Pintor. A empresa pinta casas, apartamentos, lojas, escritórios e obras maiores em Brasília.</p>
         <p>Cada parede tem um preparo diferente: uma pede massa, outra só selador, outra tira a tinta velha antes. Eu olho o local, explico o que precisa ser feito e combino o valor antes de abrir a primeira lata.</p>
+        <ul class="chips">
+          <li>Orçamento combinado antes de começar</li>
+          <li>Piso e móveis protegidos</li>
+          <li>Limpeza no final</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section id="servicos" class="secao secao--larga">
-    <img class="arte arte--fundo" src="assets/img/casa.webp" alt="" loading="lazy">
-    <div class="painel painel--cabecalho revelar">
-      <span class="rotulo">02</span>
-      <h2>O que eu pinto</h2>
-    </div>
-    <div class="cartoes">
-      <article class="painel cartao revelar">
-        <h3>Residencial</h3>
-        <p>Casas e apartamentos, por dentro e por fora. Quartos, salas, cozinhas, tetos, portas e rodapés.</p>
-      </article>
-      <article class="painel cartao revelar">
-        <h3>Empresarial</h3>
-        <p>Lojas, escritórios, clínicas e corredores. Dá para combinar o serviço fora do horário de funcionamento.</p>
-      </article>
-      <article class="painel cartao revelar">
-        <h3>Fachadas</h3>
-        <p>Muros, empenas e áreas externas, com andaime e proteção contra sol, poeira e respingo.</p>
-      </article>
-      <article class="painel cartao revelar">
-        <h3>Acabamentos</h3>
-        <p>Massa corrida, textura, grafiato e repintura de parede desgastada, mofada ou manchada.</p>
-      </article>
-    </div>
+  <section class="secao secao--frase">
+    <p class="scrub" data-scrub>A tinta é o fim do trabalho. O começo é a parede: lixar, corrigir, selar e só então pintar. Parede bem preparada dura mais e fica mais bonita.</p>
   </section>
 
-  <section id="obras" class="secao secao--larga">
-    <div class="painel painel--cabecalho revelar">
-      <span class="rotulo">03</span>
-      <h2>Antes e depois</h2>
-      <p>Corredor de hospital: da estrutura aberta ao acabamento final. Arraste a linha amarela para comparar.</p>
-    </div>
-    <div class="painel painel--comparar revelar">
-      <div class="comparar" data-comparar>
-        <img src="assets/img/depois.webp" alt="Corredor de hospital depois da obra, com paredes pintadas e piso novo" loading="lazy" draggable="false">
-        <img class="comparar-antes" src="assets/img/antes.webp" alt="Corredor de hospital antes da obra, com a estrutura aberta" loading="lazy" draggable="false">
-        <span class="comparar-tag comparar-tag--a">Antes</span>
-        <span class="comparar-tag comparar-tag--d">Depois</span>
-        <div class="comparar-linha" role="slider" tabindex="0" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+  <section id="servicos" class="secao secao--amarela">
+    <div class="serv-grade">
+      <div class="serv-lista">
+        <span class="rotulo rotulo--preto">02 · Serviços</span>
+        <h2 data-split>O que eu pinto</h2>
+        <ul class="serv" id="serv">
+          <li class="serv-item ativo" data-img="det-entrada" tabindex="0">
+            <button type="button"><small>01</small><strong>Residencial</strong><i></i></button>
+            <p>Casas e apartamentos, por dentro e por fora. Quartos, salas, cozinhas, tetos, portas e rodapés.</p>
+          </li>
+          <li class="serv-item" data-img="depois" tabindex="0">
+            <button type="button"><small>02</small><strong>Empresarial</strong><i></i></button>
+            <p>Lojas, escritórios, clínicas e corredores, com o serviço combinado de acordo com a rotina do local.</p>
+          </li>
+          <li class="serv-item" data-img="det-muro" tabindex="0">
+            <button type="button"><small>03</small><strong>Fachadas</strong><i></i></button>
+            <p>Muros, empenas e áreas externas, com andaime e proteção contra sol, poeira e respingo.</p>
+          </li>
+          <li class="serv-item" data-img="det-arandelas" tabindex="0">
+            <button type="button"><small>04</small><strong>Textura e grafiato</strong><i></i></button>
+            <p>Acabamentos texturizados para muros e paredes, no padrão que combina com a sua fachada.</p>
+          </li>
+          <li class="serv-item" data-img="trabalho" tabindex="0">
+            <button type="button"><small>05</small><strong>Massa corrida</strong><i></i></button>
+            <p>Parede nivelada e lisa antes da tinta, para o acabamento não mostrar falha nem emenda.</p>
+          </li>
+          <li class="serv-item" data-img="det-garagem" tabindex="0">
+            <button type="button"><small>06</small><strong>Repintura e reforma</strong><i></i></button>
+            <p>Parede desgastada, mofada ou manchada recebe tratamento antes de ganhar a tinta nova.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="serv-vis" aria-hidden="true">
+        <img class="on" data-k="det-entrada" src="assets/img/det-entrada.webp" alt="">
+        <img data-k="depois" src="assets/img/depois.webp" alt="" loading="lazy">
+        <img data-k="det-muro" src="assets/img/det-muro.webp" alt="" loading="lazy">
+        <img data-k="det-arandelas" src="assets/img/det-arandelas.webp" alt="" loading="lazy">
+        <img data-k="trabalho" src="assets/img/trabalho.webp" alt="" loading="lazy">
+        <img data-k="det-garagem" src="assets/img/det-garagem.webp" alt="" loading="lazy">
       </div>
     </div>
+    <svg class="pingos" data-pingos viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
   </section>
 
-  <section id="processo" class="secao">
-    <img class="arte arte--esquerda arte--normal" src="assets/img/trabalho.webp" alt="" loading="lazy">
-    <div class="secao-grade secao-grade--direita">
+  <section id="obras" class="secao secao--obras">
+    <div class="brilho brilho--c"></div>
+    <div class="obras-topo">
+      <div class="painel painel--cabecalho revelar">
+        <span class="rotulo">03 · Obras</span>
+        <h2 data-split>Acabamento que aparece</h2>
+        <p>Arraste para o lado para ver mais.</p>
+      </div>
+      <div class="setas">
+        <button type="button" class="seta" data-dir="-1" aria-label="Anterior">←</button>
+        <button type="button" class="seta" data-dir="1" aria-label="Próxima">→</button>
+      </div>
+    </div>
+    <div class="galeria" data-galeria>
+      <article class="obra obra--larga"><img src="assets/img/casa.webp" alt="Fachada moderna ao entardecer, pintada e iluminada" loading="lazy" draggable="false"><span>Fachada concluída</span></article>
+      <article class="obra"><img src="assets/img/det-garagem.webp" alt="Garagem coberta com iluminação embutida no teto" loading="lazy" draggable="false"><span>Garagem iluminada</span></article>
+      <article class="obra obra--alta"><img src="assets/img/det-entrada.webp" alt="Entrada principal com porta de vidro" loading="lazy" draggable="false"><span>Entrada principal</span></article>
+      <article class="obra obra--alta"><img src="assets/img/trabalho.webp" alt="Arlan pintando a fachada de uma casa, em cima do andaime" loading="lazy" draggable="false"><span>Em obra, no andaime</span></article>
+      <article class="obra"><img src="assets/img/det-arandelas.webp" alt="Muro com arandelas acesas" loading="lazy" draggable="false"><span>Muro com arandelas</span></article>
+      <article class="obra obra--alta"><img src="assets/img/det-muro.webp" alt="Muro lateral da casa" loading="lazy" draggable="false"><span>Muro lateral</span></article>
+    </div>
+    <div class="galeria-barra"><i></i></div>
+  </section>
+
+  <section id="antes-depois" class="secao secao--comparar">
+    <div class="comparar-grade">
+      <div class="painel painel--comparar revelar">
+        <div class="comparar" data-comparar>
+          <img src="assets/img/depois.webp" alt="Corredor de hospital depois da obra, com paredes pintadas e piso novo" loading="lazy" draggable="false">
+          <img class="comparar-antes" src="assets/img/antes.webp" alt="Corredor de hospital antes da obra, com a estrutura aberta" loading="lazy" draggable="false">
+          <span class="comparar-tag comparar-tag--a">Antes</span>
+          <span class="comparar-tag comparar-tag--d">Depois</span>
+          <div class="comparar-linha" role="slider" tabindex="0" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+        </div>
+      </div>
       <div class="painel revelar">
-        <span class="rotulo">04</span>
-        <h2>Como funciona</h2>
-        <ol class="passos">
-          <li><strong>Visita e orçamento</strong><span>Eu vou até o local, vejo as paredes, tiro as medidas e passo o valor combinado.</span></li>
-          <li><strong>Preparo</strong><span>Proteção de piso e móveis, lixa, massa e selador onde precisa.</span></li>
-          <li><strong>Pintura</strong><span>As demãos necessárias, com a tinta e a cor que você escolheu.</span></li>
-          <li><strong>Entrega</strong><span>Limpeza do local e conferência do serviço junto com você.</span></li>
-        </ol>
+        <span class="rotulo">04 · Antes e depois</span>
+        <h2 data-split>Da obra aberta ao corredor pronto</h2>
+        <p>Corredor de hospital: de um lado a estrutura aberta, do outro o acabamento final. Arraste a linha amarela para comparar.</p>
+        <a href="#contato" class="botao" data-whats>Quero um resultado assim</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="processo" class="secao secao--processo">
+    <div class="processo-cab painel painel--cabecalho revelar">
+      <span class="rotulo">05 · Como funciona</span>
+      <h2 data-split>Do primeiro contato à entrega</h2>
+    </div>
+    <div class="trilha">
+      <div class="trilha-linha"><i></i></div>
+      <ol class="passos-h">
+        <li class="painel revelar"><b>01</b><h3>Visita e orçamento</h3><p>Eu vou até o local, vejo as paredes, tiro as medidas e passo o valor combinado.</p></li>
+        <li class="painel revelar"><b>02</b><h3>Preparo</h3><p>Proteção de piso e móveis, lixa, massa e selador onde precisa.</p></li>
+        <li class="painel revelar"><b>03</b><h3>Pintura</h3><p>As demãos necessárias, com a tinta e a cor que você escolheu.</p></li>
+        <li class="painel revelar"><b>04</b><h3>Entrega</h3><p>Limpeza do local e conferência do serviço junto com você.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="duvidas" class="secao secao--duvidas">
+    <div class="duvidas-grade">
+      <div class="painel revelar">
+        <span class="rotulo">06 · Dúvidas</span>
+        <h2 data-split>Perguntas frequentes</h2>
+        <p>Não achou a sua resposta? Mande uma mensagem que eu respondo.</p>
+        <a href="#contato" class="botao botao--linha" data-whats>Perguntar no WhatsApp</a>
+      </div>
+      <div class="faq revelar">
+        <details open><summary>Como peço um orçamento?</summary><p>Chame no WhatsApp com o tipo de serviço, o bairro e, se puder, fotos das paredes. Eu respondo e combino a visita ao local.</p></details>
+        <details><summary>Vocês pintam casa e empresa?</summary><p>Sim. A Arlan Pintor atende serviços residenciais e empresariais, por dentro e por fora.</p></details>
+        <details><summary>Fazem fachadas e áreas altas?</summary><p>Sim. As fachadas e áreas externas são feitas com andaime e proteção do entorno.</p></details>
+        <details><summary>Fazem massa corrida e textura?</summary><p>Sim: massa corrida, textura, grafiato e repintura de parede desgastada, mofada ou manchada.</p></details>
+        <details><summary>Onde vocês atendem?</summary><p>Em Brasília, DF. Para outro endereço, é só perguntar pelo WhatsApp.</p></details>
       </div>
     </div>
   </section>
 
   <section id="contato" class="secao secao--contato">
-    <img class="arte arte--fundo arte--suave" src="assets/img/casa.webp" alt="" loading="lazy">
-    <div class="painel painel--form revelar">
-      <span class="rotulo">05</span>
-      <h2>Peça seu orçamento</h2>
-      <p>Mande uma mensagem com o tipo de serviço e o bairro. Se puder, anexe fotos das paredes. Eu respondo pelo WhatsApp.</p>
-      <div class="contato-acoes">
-        <a href="#contato" class="botao" data-whats>Chamar no WhatsApp</a>
-        <a class="contato-fone" href="tel:+5561999030472">(61) 99903-0472</a>
+    <img class="contato-foto" src="assets/img/casa.webp" alt="" loading="lazy" data-parallax>
+    <div class="brilho brilho--a"></div><div class="brilho brilho--b"></div>
+    <div class="contato-corpo">
+      <span class="rotulo rotulo--preto">07 · Contato</span>
+      <h2 class="contato-titulo" data-split>Vamos pintar?</h2>
+      <div class="painel painel--form revelar">
+        <p>Mande uma mensagem com o tipo de serviço e o bairro. Se puder, anexe fotos das paredes. Eu respondo pelo WhatsApp.</p>
+        <div class="contato-acoes">
+          <a href="#contato" class="botao" data-whats>Chamar no WhatsApp</a>
+          <a class="contato-fone" href="tel:+5561999030472">(61) 99903-0472</a>
+        </div>
+        <span class="contato-local">Brasília, DF</span>
       </div>
     </div>
   </section>
@@ -146,10 +264,13 @@
 </main>
 
 <footer class="rodape">
-  <div class="painel rodape-painel">
-    <img src="assets/logo.png" alt="Arlan Pintor" class="rodape-logo">
-    <span>Brasília, DF</span>
-    <span>© <span data-ano></span> Arlan Pintor</span>
+  <div class="rodape-corpo">
+    <img src="assets/logo.webp" alt="Arlan Pintor" class="rodape-logo">
+    <nav class="rodape-links" aria-label="Rodapé">
+      <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#obras">Obras</a><a href="#antes-depois">Antes e depois</a><a href="#processo">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
+    </nav>
+    <span>Brasília, DF · © <span data-ano></span> Arlan Pintor</span>
+    <a href="#inicio" class="topo-link">Voltar ao topo ↑</a>
   </div>
 </footer>
 
